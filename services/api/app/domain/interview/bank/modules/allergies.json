@@ -1,0 +1,52 @@
+{
+  "review_status": "draft_needs_clinician_review",
+  "questions": [
+    {
+      "id": "allergies",
+      "module": "allergies",
+      "input": "text",
+      "optional": true,
+      "prompt": {
+        "en": "Are you allergic to any medicine or food?",
+        "hi": "क्या आपको किसी दवा या खाने से एलर्जी है?",
+        "mr": "तुम्हाला कोणत्या औषधाची किंवा अन्नाची ॲलर्जी आहे का?"
+      },
+      "options": [
+        {
+          "id": "no",
+          "label": {
+            "en": "No allergy",
+            "hi": "कोई एलर्जी नहीं",
+            "mr": "ॲलर्जी नाही"
+          },
+          "none": true
+        },
+        {
+          "id": "dont_know",
+          "label": {
+            "en": "I don't know",
+            "hi": "पता नहीं",
+            "mr": "माहीत नाही"
+          }
+        },
+        {
+          "id": "medicine",
+          "label": {
+            "en": "Yes - to a medicine",
+            "hi": "हाँ - किसी दवा से",
+            "mr": "हो - एखाद्या औषधाची"
+          }
+        },
+        {
+          "id": "food",
+          "label": {
+            "en": "Yes - to a food",
+            "hi": "हाँ - किसी खाने से",
+            "mr": "हो - एखाद्या अन्नाची"
+          }
+        }
+      ],
+      "multi": true
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "review_status": "draft_needs_clinician_review",
+  "questions": [
+    {
+      "id": "pain",
+      "module": "pain",
+      "input": "text",
+      "optional": true,
+      "prompt": {
+        "en": "Where is the pain?",
+        "hi": "दर्द कहाँ है?",
+        "mr": "वेदना कुठे आहे?"
+      },
+      "options": [
+        {
+          "id": "head",
+          "label": {
+            "en": "Head",
+            "hi": "सिर",
+            "mr": "डोके"
+          },
+          "hide_with_answers": {
+            "chief_concern": [
+              "headache"
+            ]
+          }
+        },
+        {
+          "id": "chest",
+          "label": {
+            "en": "Chest",
+            "hi": "छाती",
+            "mr": "छाती"
+          }
+        },
+        {
+          "id": "back",
+          "label": {
+            "en": "Back or waist",
+            "hi": "पीठ या कमर",
+            "mr": "पाठ किंवा कंबर"
+          }
+        },
+        {
+          "id": "joints",
+          "label": {
+            "en": "Joints like knee or shoulder",
+            "hi": "जोड़ (घुटना या कंधा)",
+            "mr": "सांधे (गुडघा किंवा खांदा)"
+          }
+        },
+        {
+          "id": "legs",
+          "label": {
+            "en": "Legs",
+            "hi": "पैर",
+            "mr": "पाय"
+          }
+        },
+        {
+          "id": "arms",
+          "label": {
+            "en": "Arms",
+            "hi": "हाथ",
+            "mr": "हात"
+          }
+        },
+        {
+          "id": "stomach",
+          "label": {
+            "en": "Stomach",
+            "hi": "पेट",
+            "mr": "पोट"
+          },
+          "hide_with_modules": [
+            "digestive"
+          ]
+        },
+        {
+          "id": "throat",
+          "label": {
+            "en": "Throat",
+            "hi": "गला",
+            "mr": "घसा"
+          }
+        }
+      ],
+      "multi": true,
+      "skip_if_only_concerns": [
+        "stomach_pain",
+        "headache"
+      ]
+    },
+    {
+      "id": "pain_character",
+      "module": "pain",
+      "input": "text",
+      "optional": true,
+      "prompt": {
+        "en": "What is the pain like?",
+        "hi": "दर्द कैसा है?",
+        "mr": "वेदना कशी आहे?"
+      },
+      "options": [
+        {
+          "id": "constant",
+          "label": {
+            "en": "All the time",
+            "hi": "लगातार",
+            "mr": "सतत"
+          },
+          "excludes": [
+            "comes_goes"
+          ]
+        },
+        {
+          "id": "comes_goes",
+          "label": {
+            "en": "Comes and goes",
+            "hi": "आता-जाता है",
+            "mr": "येते आणि जाते"
+          },
+          "excludes": [
+            "constant"
+          ]
+        },
+        {
+          "id": "sharp",
+          "label": {
+            "en": "Sharp or stabbing",
+            "hi": "चुभने जैसा",
+            "mr": "टोचल्यासारखी"
+          }
+        },
+        {
+          "id": "burning",
+          "label": {
+            "en": "Burning",
+            "hi": "जलन जैसा",
+            "mr": "जळजळीसारखी"
+          }
+        },
+        {
+          "id": "spreading",
+          "label": {
+            "en": "Spreads to another place",
+            "hi": "दूसरी जगह फैलता है",
+            "mr": "दुसरीकडे पसरते"
+          }
+        },
+        {
+          "id": "moving",
+          "label": {
+            "en": "Worse on moving",
+            "hi": "हिलने पर बढ़ता है",
+            "mr": "हालचाल केल्यावर वाढते"
+          }
+        }
+      ],
+      "multi": true
+    }
+  ]
+}

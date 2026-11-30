@@ -1,0 +1,882 @@
+{
+  "$defs": {
+    "AISummary": {
+      "additionalProperties": false,
+      "description": "Doctor-facing English translation produced by the language model; history only.\n\nWithout a ``review`` it is an unreviewed draft. ``statements`` split the brief into\nsentences, each citing the asked questions it rests on, so the doctor can check them.",
+      "properties": {
+        "brief_en": {
+          "maxLength": 600,
+          "title": "Brief En",
+          "type": "string"
+        },
+        "answers_en": {
+          "additionalProperties": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "propertyNames": {
+            "maxLength": 80
+          },
+          "title": "Answers En",
+          "type": "object"
+        },
+        "model": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Model",
+          "type": "string"
+        },
+        "generated_at": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Generated At",
+          "type": "string"
+        },
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/SummaryStatement"
+          },
+          "maxItems": 8,
+          "title": "Statements",
+          "type": "array"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SummaryReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "brief_en"
+      ],
+      "title": "AISummary",
+      "type": "object"
+    },
+    "AyushHistory": {
+      "additionalProperties": false,
+      "description": "Ayurveda history; a draft for the vaidya to review.\n\nThe patient reports appetite, digestion, bowel habit, sleep, capacity for exertion and\ndiet at the kiosk. Examination findings are entered by the clinician only and are never\nasked of the patient.",
+      "properties": {
+        "appetite": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "digestion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bowel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sleep": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exercise": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "diet": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "examination": {
+          "additionalProperties": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "nadi",
+              "mutra",
+              "mala",
+              "jihva",
+              "shabda",
+              "sparsha",
+              "drik",
+              "akriti",
+              "prakriti",
+              "vikriti",
+              "sara",
+              "samhanana",
+              "pramana",
+              "satmya",
+              "sattva",
+              "vaya"
+            ]
+          },
+          "title": "Examination",
+          "type": "object"
+        }
+      },
+      "title": "AyushHistory",
+      "type": "object"
+    },
+    "Duration": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "minute",
+            "hour",
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Duration",
+      "type": "object"
+    },
+    "FieldMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "patient_voice",
+            "patient_touch",
+            "patient_text",
+            "nurse",
+            "doctor",
+            "document"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "ai_assisted": {
+          "default": false,
+          "title": "Ai Assisted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "confidence",
+        "confirmed"
+      ],
+      "title": "FieldMeta",
+      "type": "object"
+    },
+    "HPI": {
+      "additionalProperties": false,
+      "properties": {
+        "onset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "character": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity_0_10": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity 0 10"
+        },
+        "aggravating": {
+          "items": {
+            "$ref": "#/$defs/TextPair"
+          },
+          "maxItems": 30,
+          "title": "Aggravating",
+          "type": "array"
+        },
+        "relieving": {
+          "items": {
+            "$ref": "#/$defs/TextPair"
+          },
+          "maxItems": 30,
+          "title": "Relieving",
+          "type": "array"
+        },
+        "radiation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "timing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "associated_symptoms": {
+          "items": {
+            "$ref": "#/$defs/TextPair"
+          },
+          "maxItems": 30,
+          "title": "Associated Symptoms",
+          "type": "array"
+        },
+        "pertinent_negatives": {
+          "items": {
+            "$ref": "#/$defs/TextPair"
+          },
+          "maxItems": 30,
+          "title": "Pertinent Negatives",
+          "type": "array"
+        }
+      },
+      "title": "HPI",
+      "type": "object"
+    },
+    "Medication": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "title": "Name",
+          "type": "string"
+        },
+        "dose": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dose"
+        },
+        "source": {
+          "enum": [
+            "patient_stated",
+            "document",
+            "nurse",
+            "doctor"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "title": "Medication",
+      "type": "object"
+    },
+    "PastHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "items": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "surgeries": {
+          "items": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Surgeries",
+          "type": "array"
+        }
+      },
+      "title": "PastHistory",
+      "type": "object"
+    },
+    "PatientConfirmation": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmed_by_patient": {
+          "default": false,
+          "title": "Confirmed By Patient",
+          "type": "boolean"
+        },
+        "corrections": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Corrections",
+          "type": "array"
+        },
+        "needs_assistance": {
+          "default": false,
+          "title": "Needs Assistance",
+          "type": "boolean"
+        }
+      },
+      "title": "PatientConfirmation",
+      "type": "object"
+    },
+    "RedFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "priority",
+            "urgent"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "tile",
+            "rule",
+            "llm",
+            "nurse"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 500,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "reason_en": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason En"
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "source",
+        "evidence"
+      ],
+      "title": "RedFlag",
+      "type": "object"
+    },
+    "Routing": {
+      "additionalProperties": false,
+      "properties": {
+        "department_code": {
+          "maxLength": 32,
+          "minLength": 2,
+          "pattern": "^[A-Z0-9_]+$",
+          "title": "Department Code",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "reason_en": {
+          "maxLength": 500,
+          "title": "Reason En",
+          "type": "string"
+        },
+        "needs_nurse_confirmation": {
+          "title": "Needs Nurse Confirmation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "department_code",
+        "confidence",
+        "reason_en",
+        "needs_nurse_confirmation"
+      ],
+      "title": "Routing",
+      "type": "object"
+    },
+    "SocialHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "tobacco": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alcohol": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "other": {
+          "items": {
+            "$ref": "#/$defs/TextPair"
+          },
+          "maxItems": 10,
+          "title": "Other",
+          "type": "array"
+        }
+      },
+      "title": "SocialHistory",
+      "type": "object"
+    },
+    "SummaryReview": {
+      "additionalProperties": false,
+      "description": "A doctor's decision on the AI draft; the latest decision replaces an earlier one.",
+      "properties": {
+        "status": {
+          "enum": [
+            "accepted",
+            "edited",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "by_name": {
+          "default": "",
+          "maxLength": 200,
+          "title": "By Name",
+          "type": "string"
+        },
+        "at": {
+          "maxLength": 40,
+          "title": "At",
+          "type": "string"
+        },
+        "original_brief_en": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Brief En"
+        }
+      },
+      "required": [
+        "status",
+        "at"
+      ],
+      "title": "SummaryReview",
+      "type": "object"
+    },
+    "SummaryStatement": {
+      "additionalProperties": false,
+      "description": "One sentence of the AI brief and the asked questions whose answers support it.",
+      "properties": {
+        "text_en": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Text En",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text_en",
+        "sources"
+      ],
+      "title": "SummaryStatement",
+      "type": "object"
+    },
+    "TextPair": {
+      "additionalProperties": false,
+      "properties": {
+        "text_original": {
+          "maxLength": 500,
+          "title": "Text Original",
+          "type": "string"
+        },
+        "text_en": {
+          "maxLength": 500,
+          "title": "Text En",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "text_original",
+        "text_en"
+      ],
+      "title": "TextPair",
+      "type": "object"
+    },
+    "Unanswered": {
+      "additionalProperties": false,
+      "description": "A history question the patient could not or chose not to answer; not a denial.",
+      "properties": {
+        "question_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Question Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "declined"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text_en": {
+          "maxLength": 500,
+          "title": "Text En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_id",
+        "status",
+        "text_en"
+      ],
+      "title": "Unanswered",
+      "type": "object"
+    },
+    "WomenHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "pregnant": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pregnant"
+        },
+        "lmp": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lmp"
+        }
+      },
+      "title": "WomenHealth",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "chief_complaint": {
+      "$ref": "#/$defs/TextPair"
+    },
+    "hpi": {
+      "$ref": "#/$defs/HPI"
+    },
+    "past_history": {
+      "$ref": "#/$defs/PastHistory"
+    },
+    "medications": {
+      "items": {
+        "$ref": "#/$defs/Medication"
+      },
+      "maxItems": 30,
+      "title": "Medications",
+      "type": "array"
+    },
+    "allergies": {
+      "items": {
+        "$ref": "#/$defs/TextPair"
+      },
+      "maxItems": 30,
+      "title": "Allergies",
+      "type": "array"
+    },
+    "family_history": {
+      "items": {
+        "$ref": "#/$defs/TextPair"
+      },
+      "maxItems": 30,
+      "title": "Family History",
+      "type": "array"
+    },
+    "social": {
+      "$ref": "#/$defs/SocialHistory"
+    },
+    "women_health": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WomenHealth"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unanswered": {
+      "items": {
+        "$ref": "#/$defs/Unanswered"
+      },
+      "maxItems": 30,
+      "title": "Unanswered",
+      "type": "array"
+    },
+    "ayush": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AyushHistory"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "red_flags": {
+      "items": {
+        "$ref": "#/$defs/RedFlag"
+      },
+      "maxItems": 30,
+      "title": "Red Flags",
+      "type": "array"
+    },
+    "routing": {
+      "$ref": "#/$defs/Routing"
+    },
+    "field_meta": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FieldMeta"
+      },
+      "title": "Field Meta",
+      "type": "object"
+    },
+    "patient_confirmation": {
+      "$ref": "#/$defs/PatientConfirmation"
+    },
+    "ai_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AISummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "followup_questions": {
+      "additionalProperties": {
+        "maxLength": 500,
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 80
+      },
+      "title": "Followup Questions",
+      "type": "object"
+    },
+    "disclaimer": {
+      "default": "Collected by OPD Saathi from the patient's own statements. History only. Not a diagnosis.",
+      "maxLength": 500,
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "language",
+    "chief_complaint",
+    "hpi",
+    "routing"
+  ],
+  "title": "CaseSheet",
+  "type": "object"
+}

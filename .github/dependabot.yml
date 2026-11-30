@@ -1,0 +1,68 @@
+# Weekly update pull requests (Phase 7, tasks 7.0.4 and 7.4.3). Every one runs the full CI,
+# including the image-pin check, before anyone can merge it.
+#
+# Platform jumps are planned upgrades, not weekly updates, so Dependabot proposes only
+# patches for them (docs/RELEASES.md):
+#   - PostgreSQL major versions need a data migration (pg_upgrade or dump and restore);
+#   - Redis 8 changed its licence (to be reviewed before any government deployment);
+#   - Python and Node versions are runtime upgrades with their own testing;
+#   - nginx stays on the stable line (even minor versions).
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories: ["/services/api", "/apps/web", "/infra/postgres"]
+    schedule: { interval: weekly, day: monday }
+    groups:
+      base-images: { patterns: ["*"] }
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "nginxinc/nginx-unprivileged"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+    groups:
+      compose-images: { patterns: ["*"] }
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "grafana/grafana"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+  - package-ecosystem: pip
+    directory: "/services/api"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    ignore:
+      # The CI-only Semgrep lock (requirements-security.lock.txt) must match Semgrep's own pins
+      # (ADR 006): these move only with a Semgrep release that allows them.
+      - dependency-name: "wcmatch"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "opentelemetry-*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # Also capped by Semgrep and in that lock only; a regeneration takes what Semgrep allows.
+      - dependency-name: "wrapt"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "exceptiongroup"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: "/apps/web"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    ignore:
+      # TypeScript 7 (the Go-based compiler) waits until typescript-eslint supports it: on
+      # 7.0.2 ESLint cannot load the compiler and typecheck reports new errors.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # @vitejs/plugin-react 6 needs Vite 8 (Rolldown): a planned upgrade, taken with Vite.
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]

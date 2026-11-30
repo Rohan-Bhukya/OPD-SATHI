@@ -1,0 +1,132 @@
+{
+  "review_status": "draft_needs_clinician_review",
+  "always": [
+    "past_history",
+    "medications",
+    "allergies",
+    "family_history",
+    "personal_history",
+    "general_context"
+  ],
+  "max_triggered_modules": 2,
+  "keywords": {
+    "fever": [
+      "fever",
+      "temperature",
+      "बुखार",
+      "ज्वर",
+      "ताप"
+    ],
+    "respiratory": [
+      "breath",
+      "cough",
+      "wheez",
+      "phlegm",
+      "साँस",
+      "सांस",
+      "खाँसी",
+      "खांसी",
+      "श्वास",
+      "खोकला",
+      "धाप",
+      "दम",
+      "कफ"
+    ],
+    "digestive": [
+      "stomach",
+      "abdomen",
+      "belly",
+      "vomit",
+      "loose motion",
+      "diarrh",
+      "acidity",
+      "पेट",
+      "उल्टी",
+      "दस्त",
+      "मितली",
+      "पोट",
+      "उलट्या",
+      "जुलाब",
+      "मळमळ",
+      "ओकारी"
+    ],
+    "urinary": [
+      "urine",
+      "urinat",
+      "पेशाब",
+      "लघवी"
+    ],
+    "pain": [
+      "pain",
+      "ache",
+      "sore",
+      "दर्द",
+      "वेदना",
+      "कळ",
+      "headache",
+      "दुखी",
+      "दुखत",
+      "दुखण",
+      "दुखन"
+    ],
+    "skin": [
+      "skin",
+      "rash",
+      "itch",
+      "त्वचा",
+      "खुजली",
+      "दाने",
+      "खाज",
+      "पुरळ"
+    ],
+    "mobility": [
+      "injur",
+      "fall",
+      "fell",
+      "accident",
+      "fracture",
+      "sprain",
+      "bite",
+      "चोट",
+      "गिर",
+      "दुर्घटना",
+      "दुखापत",
+      "अपघात",
+      "मोच",
+      "खाली पडल",
+      "पडून",
+      "घसरल",
+      "घसरून"
+    ],
+    "sleep_energy": [
+      "tired",
+      "weak",
+      "fatigue",
+      "sleep",
+      "dizz",
+      "कमज़ोरी",
+      "कमजोरी",
+      "थकान",
+      "नींद",
+      "चक्कर",
+      "अशक्त",
+      "थकवा",
+      "झोप"
+    ]
+  },
+  "ignore_phrases": {
+    "mobility": [
+      "fell ill",
+      "fell sick",
+      "fell asleep",
+      "hair fall",
+      "बाल गिर",
+      "बीमार पड",
+      "आजारी पड",
+      "दुखापत नाही"
+    ],
+    "respiratory": [
+      "आदमी"
+    ]
+  }
+}

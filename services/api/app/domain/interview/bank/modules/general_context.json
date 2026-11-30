@@ -1,0 +1,28 @@
+{
+  "review_status": "draft_needs_clinician_review",
+  "questions": [
+    {
+      "id": "general_context",
+      "module": "general_context",
+      "input": "text",
+      "optional": true,
+      "prompt": {
+        "en": "Is there anything else you want the doctor to know?",
+        "hi": "क्या आप डॉक्टर को कुछ और बताना चाहते हैं?",
+        "mr": "तुम्हाला डॉक्टरांना आणखी काही सांगायचे आहे का?"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "en": "No - that is all",
+            "hi": "नहीं - बस इतना ही",
+            "mr": "नाही - एवढेच"
+          },
+          "none": true
+        }
+      ],
+      "multi": false
+    }
+  ]
+}

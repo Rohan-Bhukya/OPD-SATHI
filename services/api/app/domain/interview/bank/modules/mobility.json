@@ -1,0 +1,129 @@
+{
+  "review_status": "draft_needs_clinician_review",
+  "questions": [
+    {
+      "id": "mobility",
+      "module": "mobility",
+      "input": "text",
+      "optional": true,
+      "prompt": {
+        "en": "How did it happen?",
+        "hi": "यह कैसे हुआ?",
+        "mr": "हे कसे झाले?"
+      },
+      "options": [
+        {
+          "id": "fall",
+          "label": {
+            "en": "Fell down",
+            "hi": "गिर गए",
+            "mr": "पडलो"
+          }
+        },
+        {
+          "id": "road",
+          "label": {
+            "en": "Road accident",
+            "hi": "सड़क दुर्घटना",
+            "mr": "रस्ता अपघात"
+          }
+        },
+        {
+          "id": "work",
+          "label": {
+            "en": "Hurt at work or while playing",
+            "hi": "काम या खेल में चोट",
+            "mr": "काम करताना किंवा खेळताना दुखापत"
+          }
+        },
+        {
+          "id": "bite",
+          "label": {
+            "en": "Animal or dog bite",
+            "hi": "जानवर या कुत्ते का काटना",
+            "mr": "प्राणी किंवा कुत्रा चावला"
+          }
+        }
+      ],
+      "multi": false
+    },
+    {
+      "id": "mobility_effect",
+      "module": "mobility",
+      "input": "text",
+      "optional": true,
+      "prompt": {
+        "en": "Since it happened, do you have any of these?",
+        "hi": "तब से क्या इनमें से कुछ है?",
+        "mr": "तेव्हापासून यापैकी काही आहे का?"
+      },
+      "options": [
+        {
+          "id": "walk",
+          "label": {
+            "en": "Cannot walk properly",
+            "hi": "ठीक से चल नहीं पा रहे",
+            "mr": "नीट चालता येत नाही"
+          },
+          "hide_with_answers": {
+            "mobility": [
+              "bite"
+            ]
+          }
+        },
+        {
+          "id": "lift",
+          "label": {
+            "en": "Cannot lift the arm",
+            "hi": "हाथ नहीं उठा पा रहे",
+            "mr": "हात उचलता येत नाही"
+          },
+          "hide_with_answers": {
+            "mobility": [
+              "bite"
+            ]
+          }
+        },
+        {
+          "id": "bend",
+          "label": {
+            "en": "Cannot bend",
+            "hi": "झुक नहीं पा रहे",
+            "mr": "वाकता येत नाही"
+          },
+          "hide_with_answers": {
+            "mobility": [
+              "bite"
+            ]
+          }
+        },
+        {
+          "id": "swelling",
+          "label": {
+            "en": "Swelling",
+            "hi": "सूजन",
+            "mr": "सूज"
+          }
+        },
+        {
+          "id": "wound",
+          "label": {
+            "en": "Bleeding or open wound",
+            "hi": "खून बहना या खुला घाव",
+            "mr": "रक्त येणे किंवा उघडी जखम"
+          }
+        },
+        {
+          "id": "normal",
+          "label": {
+            "en": "None of these",
+            "hi": "इनमें से कुछ नहीं",
+            "mr": "यापैकी काहीही नाही"
+          },
+          "none": true
+        }
+      ],
+      "multi": true
+    }
+  ]
+}

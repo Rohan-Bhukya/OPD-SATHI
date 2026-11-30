@@ -1,0 +1,14 @@
+# Everything for development and CI: the run-time set plus test and analysis tools.
+-r requirements-runtime.in
+
+# Test and development tooling
+pytest
+pytest-asyncio
+pytest-cov
+hypothesis
+ruff
+mypy
+bandit
+pip-audit
+# Validates the FHIR export in tests only (ADR 017); never installed in the images.
+fhir.resources

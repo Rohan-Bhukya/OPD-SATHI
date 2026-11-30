@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OPD Saathi — Feature Guide</title>
+<style>
+  @page { size: A4; margin: 13mm 13mm 14mm; }
+  :root {
+    --navy: #0b2545; --teal: #0f766e; --teal-tint: #e6f6f4; --ink: #1f2937; --muted: #5b6474;
+    --line: #dde3ea; --soft: #f6f8fa; --red: #b42318; --red-tint: #fdecea; --amber: #b45309;
+    --amber-tint: #fff4e5; --violet: #4338ca; --violet-tint: #eef0ff; --green: #166534; --green-tint: #e8f6ec;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* No ligatures, so text copied or searched in the PDF reads "staff", not "sta" + one glyph. */
+  body { margin: 0; color: var(--ink); font: 9.9pt/1.42 Calibri, "Nirmala UI", Arial, sans-serif; font-variant-ligatures: none; background: #fff; }
+  h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; margin: 0; }
+  h2 { font-size: 18pt; font-weight: 800; letter-spacing: -0.01em; }
+  h3 { font-size: 11.6pt; font-weight: 700; margin: 10px 0 4px; }
+  h4 { font-size: 10.2pt; font-weight: 700; margin: 6px 0 3px; }
+  p { margin: 0 0 5px; }
+  ul, ol { margin: 0 0 6px; padding-left: 16px; }
+  li { margin: 1.5px 0; }
+  strong { color: var(--navy); }
+  .page { break-after: page; }
+  .page:last-child { break-after: auto; }
+  .kicker { color: var(--teal); font-size: 8pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; }
+  .lead { color: var(--muted); font-size: 10.4pt; margin: 4px 0 9px; }
+  .section-head { border-bottom: 3px solid var(--teal); padding-bottom: 6px; margin-bottom: 9px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; break-inside: avoid; }
+  .card h4 { margin-top: 0; }
+  .card.teal { background: var(--teal-tint); border-color: #b9e3dd; }
+  .card ul { margin-bottom: 0; }
+  .shot { margin: 0; break-inside: avoid; }
+  .shot img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 7px; }
+  .shot figcaption { color: var(--muted); font-size: 8.1pt; line-height: 1.3; margin-top: 3px; }
+  .shots { display: grid; gap: 8px; align-items: start; margin: 6px 0; }
+  .s2 { grid-template-columns: 1fr 1fr; }
+  .s3 { grid-template-columns: repeat(3, 1fr); }
+  .s4 { grid-template-columns: repeat(4, 1fr); }
+  .side { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 10px; align-items: start; }
+  .note { border-left: 4px solid var(--amber); background: var(--amber-tint); border-radius: 0 7px 7px 0; padding: 6px 10px; margin: 7px 0; font-size: 9.2pt; break-inside: avoid; }
+  .gain { border-left: 4px solid var(--teal); background: var(--teal-tint); border-radius: 0 7px 7px 0; padding: 6px 10px; margin: 7px 0; font-size: 9.3pt; break-inside: avoid; }
+  .gain::before { content: "What it improves"; display: block; color: var(--teal); font-size: 7.6pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4px 0 8px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 3.5px 6px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); color: var(--navy); font-size: 7.9pt; letter-spacing: 0.04em; text-transform: uppercase; }
+  tr { break-inside: avoid; }
+  .tag { display: inline-block; border-radius: 999px; padding: 0 6px; font-size: 7.8pt; font-weight: 700; }
+  .t-teal { background: var(--teal-tint); color: var(--teal); }
+  .t-red { background: var(--red-tint); color: var(--red); }
+  .t-amber { background: var(--amber-tint); color: var(--amber); }
+  .t-violet { background: var(--violet-tint); color: var(--violet); }
+  .t-green { background: var(--green-tint); color: var(--green); }
+  .new { display: inline-block; background: var(--violet); color: #fff; border-radius: 999px; padding: 0 5px; font-size: 7pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px; margin-right: 2px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 4px 0 6px; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 25px; margin: 4px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 8.4pt; font-weight: 800; text-align: center; line-height: 18px; }
+  .flow { display: flex; align-items: stretch; gap: 5px; margin: 7px 0; }
+  .flow > div { flex: 1; border-radius: 9px; padding: 7px 7px; text-align: center; background: var(--soft); border: 1px solid var(--line); font-size: 8.6pt; }
+  .flow > div b { display: block; color: var(--navy); font-size: 9.6pt; margin-bottom: 1px; }
+  .flow > i { align-self: center; color: var(--teal); font-style: normal; font-weight: 800; }
+  .num { font-size: 19pt; font-weight: 800; color: var(--teal); line-height: 1; }
+  .small { font-size: 8.4pt; color: var(--muted); }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.3pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; }
+  td code, li code, p code { white-space: nowrap; }
+  /* Cover */
+  .cover { height: 268mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #0b2545 0%, #0e3a5a 55%, #0f766e 100%); color: #fff; border-radius: 14px; padding: 24mm 17mm 16mm; margin: -2mm; }
+  .cover h1 { color: #fff; font-size: 40pt; font-weight: 800; letter-spacing: -0.02em; }
+  .cover .sub { font-size: 14.5pt; color: #cfe7e4; margin-top: 10px; max-width: 152mm; }
+  .cover .tagline { margin-top: 22px; font-size: 10.8pt; color: #e8f1f8; max-width: 152mm; }
+  .cover .badges span { display: inline-block; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 3px 10px; margin: 0 6px 6px 0; font-size: 8.8pt; color: #fff; }
+  .cover .foot { font-size: 8.8pt; color: #bcd3e6; }
+  .cover .new { background: #8fe0d5; color: var(--navy); }
+  .glance .card h4 { display: flex; align-items: center; gap: 6px; }
+  .glance li { margin: 2px 0; }
+  .arch { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; align-items: center; margin: 6px 0 9px; }
+  .arch .box { border: 1.5px solid var(--teal); border-radius: 9px; padding: 6px 8px; background: #fff; font-size: 8.5pt; text-align: center; }
+  .arch .box b { display: block; color: var(--navy); }
+  .arch .col { display: grid; gap: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page">
+  <div class="cover">
+    <div>
+      <div class="kicker" style="color:#8fe0d5">Feature guide for the team · Patient history-taking and queue software</div>
+      <h1>OPD Saathi</h1>
+      <p class="sub">A multilingual check-in kiosk, phone check-in and live queue for crowded government OPDs: the patient's history is ready, in English, before they reach the doctor.</p>
+      <p class="tagline">What the system is, everything it does, how each part works and what it improves, what it cannot do, and how it is built. Everything added since the last guide (11 October) is marked <span class="new">New</span>. Screenshots come from the application with fictional patients.</p>
+    </div>
+    <div class="badges">
+      <span>Hindi · Marathi · English</span><span>Kiosk or the patient's own phone</span><span>Live queue + QR status</span>
+      <span>Fair, explainable triage</span><span>OPD card for returning patients</span><span>AI drafts with sources, never fact</span>
+      <span>Old papers read as drafts</span><span>Doctor's own notes</span><span>Two-step sign-in · audit log</span>
+      <span>HTTPS · backups · alerts</span><span>History only — no diagnosis</span>
+    </div>
+    <div class="foot">Updated 25 October 2026 for version 0.7 with Phase 7 G3 (the <code style="background:none;border:0;color:#bcd3e6">main</code> branch). Replaces the 32-page guide of 11 October; installation, commands and the demo script now live in <strong style="color:#fff">docs/DEPLOYMENT.md</strong> and <strong style="color:#fff">docs/DEMO.md</strong>. Synthetic data only.</div>
+  </div>
+</section>
+
+<!-- ============ THE SYSTEM ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">Start here</div><h2>The system on one page</h2></div>
+  <p class="lead">Government OPDs see hundreds of patients a morning. Patients speak different languages, describe problems in their own words and wait without knowing their turn; doctors get a few minutes each and spend much of it collecting basic history.</p>
+  <div class="grid2">
+    <div class="card teal">
+      <h4>What OPD Saathi does</h4>
+      <ul>
+        <li>Collects the patient's history <strong>before</strong> the consultation, in their language, at a kiosk or on their own phone.</li>
+        <li>Spots danger signs first and gives every patient a <strong>fair, explained place</strong> in the queue.</li>
+        <li>Gives the doctor an <strong>English case sheet</strong> with the patient's own words, earlier visits and old test reports beside it.</li>
+        <li>Shows staff a <strong>live queue</strong> and patients a <strong>live status page</strong> on their phone.</li>
+        <li>Gives administrators reports, an audit log and control of staff, kiosks, departments and features.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>What it deliberately does not do</h4>
+      <ul>
+        <li>It never diagnoses, names a disease, suggests a medicine or dose, or checks drug interactions.</li>
+        <li>AI only drafts and double-checks: every AI line is labelled, cites the patient's answers and is accepted or rejected by a doctor. AI can raise caution, never lower it.</li>
+        <li>Patients never see a score; staff stay responsible for who is seen first.</li>
+        <li>Clinical wording and translations are drafts until clinicians and native speakers sign them off.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>One patient's journey</h3>
+  <div class="flow">
+    <div><b>Check-in</b>Kiosk or own phone: language, consent, danger signs, 8–15 questions</div><i>→</i>
+    <div><b>Token + QR</b>Department, place in line, OPD card for next time</div><i>→</i>
+    <div><b>Nurse</b>Live queue, alerts, fair calling order, missed calls</div><i>→</i>
+    <div><b>Doctor</b>Case sheet, AI draft to check, old papers, own notes, PDF</div><i>→</i>
+    <div><b>Admin &amp; IT</b>Reports, settings, audit log, backups, alerts</div>
+  </div>
+  <h3>Who uses what</h3>
+  <table>
+    <tr><th style="width:15%">Who</th><th style="width:22%">Where</th><th>What they do there</th></tr>
+    <tr><td><strong>Patient</strong></td><td>Kiosk <code>/kiosk</code>, or a QR poster on their phone <span class="new">New</span></td><td>Chooses Hindi, Marathi or English; agrees; says who is answering; gives age and sex; links an OPD card if they have one; flags danger signs; answers by tapping, speaking or typing; adds photos of old papers; confirms the read-back; gets a token, QR and OPD card.</td></tr>
+    <tr><td><strong>Patient's phone</strong></td><td>QR on the token → <code>/s/…</code></td><td>Live place in line, wait range and progress in their language; can stop AI help or SMS; reads the privacy notice. No app, no login.</td></tr>
+    <tr><td><strong>Nurse</strong></td><td>Queue, Patients</td><td>Watches the queue and alerts, calls and recalls patients, confirms danger signs and departments, links returning patients, re-issues lost OPD cards, registers patients who need help.</td></tr>
+    <tr><td><strong>Doctor</strong></td><td>Queue, Consultations</td><td>Calls the next patient, checks the AI draft against its sources, reads earlier visits and old papers, corrects the history, writes their own notes, prints the PDF.</td></tr>
+    <tr><td><strong>Administrator</strong></td><td>Reports, Settings, Audit log <span class="new">New</span>, System <span class="new">New</span></td><td>Runs staff accounts (with two-step sign-in), kiosks and phone-check-in QRs, departments and hospital-wide switches; reads reports and the audit log; checks the installation's health.</td></tr>
+    <tr><td><strong>Hospital IT</strong> <span class="new">New</span></td><td>The server, alert e-mails</td><td>Installs with one command, keeps HTTPS, backups and updates running, and acts on alerts. Guide: <code>docs/DEPLOYMENT.md</code>.</td></tr>
+  </table>
+  <div class="grid3">
+    <div class="card"><div class="num">3</div><strong>languages everywhere</strong><p class="small">Kiosk, phone, status page, staff screens, notices and printed forms in Hindi, Marathi and English.</p></div>
+    <div class="card"><div class="num">8</div><strong>staff pages</strong><p class="small">Queue, Consultations, Patients, Reports, Settings, Audit log, System and My account, each shown only to the roles that need it.</p></div>
+    <div class="card"><div class="num">0</div><strong>diagnoses</strong><p class="small">History-taking and the queue only, on every screen, in every output and in every AI answer.</p></div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S NEW ============ -->
+<section class="page glance">
+  <div class="section-head"><div class="kicker">Since the last guide (11 October)</div><h2>What is new, and what it improves</h2></div>
+  <p class="lead">Two big steps: the IIT Bombay readiness work (returning patients, phone check-in, old papers, AI that cites its sources) and Phase 7, production readiness (security, operations and the G3 features). Each item is explained on the pages that follow.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Patients</h4>
+      <ul>
+        <li><strong>Phone check-in from a QR poster</strong> — no queue at the kiosk; same interview and safety rules.</li>
+        <li><strong>OPD card</strong> (number + PIN) to link today's visit to earlier ones — the doctor sees the history; a shared phone never mixes people up.</li>
+        <li><strong>Online AI help asked separately</strong>, refusable and stoppable — the patient decides; the visit works fully without it.</li>
+        <li><strong>Who is answering</strong> (patient, parent or guardian, helper) — the doctor knows when the history is second-hand.</li>
+        <li><strong>Photos of old papers</strong> at check-in — earlier reports reach the doctor.</li>
+        <li><strong>Review of systems</strong> and <strong>Ayurveda history</strong>, each switched on per hospital — fuller histories, AYUSH OPDs.</li>
+        <li><strong>SMS only by the patient's own tick</strong>; <strong>privacy notice</strong> in three languages — consent and rights made real.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Nurses</h4>
+      <ul>
+        <li><strong>Missed calls</strong>: a grace period, recall with the same token and place, "no-show" only after a miss — fair to a patient who stepped out.</li>
+        <li><strong>One patient per doctor</strong>; two doctors pressing "Call next" together get different patients — no double calls.</li>
+        <li><strong>"Nurse to confirm"</strong> on a self-reported danger sign, <strong>Phone</strong> badge, "Called by …" — clear responsibility.</li>
+        <li><strong>Find and link</strong> a returning patient without their card; <strong>re-issue a lost card</strong> — no duplicate records.</li>
+        <li><strong>Queue board fully in Hindi and Marathi</strong>, usable with the keyboard alone — accessibility.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Doctors</h4>
+      <ul>
+        <li><strong>AI draft that cites its sources</strong>, accepted, edited or rejected by the doctor — AI checked, never taken as fact.</li>
+        <li><strong>Previous visits</strong> tab — what the patient reported before, with dates.</li>
+        <li><strong>Old papers</strong>: the photo beside what AI read, flagged only against the range printed on that paper; <strong>results over time</strong> across visits.</li>
+        <li><strong>Doctor's own notes</strong> (findings, assessment, plan, follow-up), versioned and printed — a complete visit record.</li>
+        <li><strong>Visit timeline</strong>; one click less from queue to case sheet; <strong>FHIR R4 export</strong> — accountability, speed, integration.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Administrators</h4>
+      <ul>
+        <li><strong>Staff accounts</strong>: reset passwords, unlock, edit, sign out everywhere; <strong>My account</strong> for everyone.</li>
+        <li><strong>Two-step sign-in</strong> (authenticator app), required for administrators — a stolen password is not enough.</li>
+        <li><strong>Audit log</strong> screen and <strong>System</strong> page — "who saw my record?" and "is everything working?" answered on screen.</li>
+        <li><strong>Hospital switches</strong>: online AI, SMS, phone check-in, Ayurveda, review of systems, call grace period — each hospital decides.</li>
+        <li><strong>Printables</strong>: staff cards, patient signs, privacy poster, paper fallback forms.</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h4>Hospital IT</h4>
+      <ul>
+        <li><strong>One-command Linux install</strong> with HTTPS, secrets as files and hardened containers.</li>
+        <li><strong>Backups to the minute</strong>, encrypted, with a restore drill; <strong>alerts</strong> to a person by e-mail.</li>
+        <li><strong>Signed releases</strong>, a tested upgrade path and 180-day logs without patient data.</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h4>Quality</h4>
+      <ul>
+        <li><strong>1,088 API tests</strong>, <strong>155 browser tests</strong> (ten clean runs in a row) and browser tests against the real API.</li>
+        <li>Nightly <strong>load, upgrade and failure drills</strong>; security scans on every change.</li>
+        <li>Measured on <strong>a million visits</strong>: the busy screens stay fast.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATIENTS 1 ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">1 · Patients</div><h2>Check-in, step by step</h2></div>
+  <p class="lead">A touch-screen kiosk (any tablet or PC with Chrome or Edge) or the patient's own phone. Six steps are shown at the top of every screen: Agree → Details → Safety check → Questions → Review → Token.</p>
+  <ol class="steps">
+    <li><strong>Language and consent.</strong> The care notice is read aloud; nothing is collected before the patient agrees, and "No, I need staff help" is always offered. <span class="new">New</span> The patient says <strong>who is answering</strong>: themselves, a parent or guardian, or someone helping; for a child the details screen asks again and needs a choice.</li>
+    <li><span class="new">New</span> <strong>Online AI help</strong> is a separate question with both answers styled alike. "Yes" lets Gemini and Sarvam transcribe voice, translate, read photos and draft for the doctor (the phone number is never sent). "No" keeps the whole visit on the hospital's server — tapping, typing, recorded voice prompts and a rule-based case sheet — and the server enforces it.</li>
+    <li><strong>Details.</strong> Age and sex only; a phone number is optional and encrypted. <span class="new">New</span> The SMS box is never pre-ticked and appears only when the hospital has switched SMS on.</li>
+    <li><span class="new">New</span> <strong>Returning patients</strong> type the OPD number and PIN from their last slip. Today's age and sex must fit the record; wrong tries are limited and audited; the shared kiosk never shows what an earlier visit was about. They say whether today is a follow-up or a new problem.</li>
+    <li><strong>Safety check first.</strong> Six large danger-sign tiles (chest discomfort, breathing, bleeding, fainting, sudden weakness, seizure) come before any question; one tap makes the visit urgent and alerts every staff board within a second.</li>
+    <li><strong>Questions (8–15)</strong> that follow the complaint, by tap, voice or typing. <span class="new">New</span> "Don't know" and "Prefer not to say" stay open questions, never a "no"; operations and personal history are asked; with AI consent, up to three AI follow-ups are labelled for the doctor; an optional <strong>review of systems</strong> screen and six <strong>Ayurveda</strong> questions appear when the hospital switches them on.</li>
+    <li><strong>Review.</strong> The history is read back from fixed templates (never by a language model) and any answer can be changed. <span class="new">New</span> The patient can add up to five <strong>photos of old papers</strong> (prescription, test report, discharge paper), encrypted, read by AI only with consent.</li>
+    <li><strong>Token.</strong> Token, department, place in line and a QR for the phone. <span class="new">New</span> The slip also carries the <strong>OPD card</strong> (number and PIN). The kiosk clears itself after 60 seconds.</li>
+  </ol>
+  <div class="shots s2">
+    <figure class="shot"><img src="img/kiosk-answering.jpg"><figcaption><span class="new">New</span> "Who is answering?" on the consent screen (Marathi): the patient, a parent or guardian, or someone helping.</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-ai-consent.jpg"><figcaption><span class="new">New</span> The separate, optional question about online AI help; both answers look alike.</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-opd-card.jpg"><figcaption><span class="new">New</span> A returning patient enters the OPD number and PIN from the last slip.</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-token.jpg"><figcaption>The token, the QR for the phone, and the OPD card for next time.</figcaption></figure>
+  </div>
+  <div class="gain">Most answers are one tap, so patients who cannot read or type finish in minutes; the patient controls AI and messages; returning patients bring their history with them, and the doctor learns who gave it.</div>
+</section>
+
+<!-- ============ PATIENTS 2 ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">1 · Patients (continued)</div><h2>Their own phone, their turn, their rights</h2></div>
+  <div class="shots s3" style="grid-template-columns: 1fr 1fr 1fr; width: 76%; margin: 0 auto 6px">
+    <figure class="shot"><img src="img/phone-checkin.jpg"><figcaption><span class="new">New</span> The waiting-hall poster's QR opens check-in on the patient's phone.</figcaption></figure>
+    <figure class="shot"><img src="img/status-waiting.jpg"><figcaption>Live status: people ahead, a wait range, progress, "Stop AI help".</figcaption></figure>
+    <figure class="shot"><img src="img/privacy-notice.jpg"><figcaption><span class="new">New</span> The privacy notice, marked as a draft until counsel approves it.</figcaption></figure>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h4><span class="new">New</span> Phone check-in from a QR poster</h4>
+      <p>An administrator creates a <em>Phone check-in QR</em> (Settings → Kiosks) and prints it for the waiting hall. Patients scan it and answer the same interview, with the same consent, safety rules and token. Staff see a <span class="tag t-teal">Phone</span> badge. A reload or lost Wi-Fi resumes the same question; "Replace QR" retires old posters at once; limits stop abuse (6 check-ins per phone and 150 per poster in 10 minutes); the hospital can switch phone check-in off.</p>
+    </div>
+    <div class="card">
+      <h4>The live status page</h4>
+      <p>The QR on the token opens a page with the token, people ahead, a <strong>five-minute wait range</strong> (never a falsely precise time) and Waiting → Called → With doctor → Done. The phone vibrates when called. <span class="new">New</span> After a missed call it says "go to the desk; your token is kept"; it can <strong>stop AI help</strong> or SMS (never start them), and links to the privacy notice. No name or health details appear.</p>
+    </div>
+    <div class="card">
+      <h4><span class="new">New</span> Privacy notice and grievance officer</h4>
+      <p>The full notice (what is collected, why, who sees it, how long it is kept, the patient's rights, where to complain) in all three languages at <code>/privacy/&lt;hospital&gt;</code>, linked from the token page and phone check-in, with the hospital's grievance officer and a printable poster with a QR. It says plainly that it is a draft until counsel approves it.</p>
+    </div>
+    <div class="card">
+      <h4>Comfort, safety and never stopping</h4>
+      <ul>
+        <li>Voice guidance, high contrast, buttons of at least 64 px; <strong>Call staff</strong> on every screen (limited, so it cannot be spammed).</li>
+        <li>An idle kiosk warns, then resets, so nobody sees another patient's answers.</li>
+        <li>If the network drops, an <strong>offline short form</strong> is encrypted on the kiosk and sent later, once only.</li>
+        <li><span class="new">New</span> If the server is down, the printed <strong>paper fallback pack</strong> (forms in three languages, a token roll) keeps the OPD going.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>SMS and WhatsApp</strong> messages (token, then 5, 2 and 0 people ahead) are built but stay <strong>off</strong> per hospital until it has a provider contract and registered message templates (DLT). Only a patient's own tick asks for them, and they can be stopped from the status page.</div>
+  <div class="gain">Patients can wait anywhere instead of crowding the door, check in without a kiosk queue, and see — in their own language — what happens to their information and how to complain.</div>
+</section>
+
+<!-- ============ NURSES ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">2 · Nurses</div><h2>The live queue</h2></div>
+  <div class="side">
+    <div>
+      <figure class="shot"><img src="img/nurse-board.jpg"><figcaption>General Medicine: counters, three kinds of alert, the missed-calls panel and patients in calling order, with "Nurse to confirm", the Phone badge, "Called by" and a countdown before "Mark absent".</figcaption></figure>
+      <h4 style="margin-top:9px">Live and reliable</h4>
+      <ul>
+        <li>Changes reach every board within a second; a 5,000-patient list applies an urgent change in under 100 ms.</li>
+        <li>A board whose sign-in ends is closed by the server; yesterday's open visits close themselves after midnight.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>What is on the board</h4>
+      <ul>
+        <li><strong>Counters</strong> (waiting, called, in consultation, urgent) that filter; department, status and search filters.</li>
+        <li><strong>Alerts</strong>, newest first, each with Acknowledge: <span class="tag t-red">Urgent</span> danger sign or red flag, <span class="tag t-violet">Help requested</span>, and <span class="tag t-amber">Priority</span> "AI suggests… please confirm", always quoting the patient. Unacknowledged urgent alerts sound again every 60 seconds.</li>
+        <li><strong>Patients</strong> in calling order: token, age and sex, complaint in English, priority with score and <em>Why?</em>, waiting time, status.</li>
+        <li><strong>Next to call</strong> with a one-click Call next.</li>
+      </ul>
+      <h4><span class="new">New</span> Calling, fairly and safely</h4>
+      <ul>
+        <li><strong>One patient per doctor:</strong> a doctor's call reserves the patient; two doctors pressing Call next together get two different patients.</li>
+        <li><strong>Missed calls:</strong> "Mark absent" unlocks after the hospital's grace period (3 minutes by default, counted down). The patient keeps token, urgency and arrival time; <strong>Recall</strong> puts them back in place; <strong>Put back</strong> undoes a wrong call; <strong>No-show</strong> only after a miss.</li>
+        <li><strong>Nurse to confirm</strong> stays on a self-reported danger sign until a nurse has seen the patient.</li>
+        <li>Department and priority changes need a written reason; every action is checked against the person's department.</li>
+        <li>Board in <strong>Hindi and Marathi</strong>; alerts and Call next work with <strong>Tab and Enter</strong> alone.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gain">The sickest patients surface in seconds; a patient who stepped out is not punished; two doctors never call the same person; and every call, absence and override says who did it.</div>
+</section>
+
+<!-- ============ TRIAGE + PATIENTS PAGE ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">2 · Nurses (continued)</div><h2>How the fair queue works</h2></div>
+  <figure class="shot" style="width:78%;margin:0 auto 6px"><img src="img/triage-why.jpg"><figcaption>"Why?" lists every point of a 41/100 Priority score, the head start it gave, and the AI check. Patients never see this.</figcaption></figure>
+  <div class="grid2">
+    <div class="card">
+      <h4>The score (0–100), staff only</h4>
+      <ul>
+        <li>Points come from objective signs: an urgent red flag or danger tile 70, a priority flag 30, warning answers up to 25, vulnerability (infant +20, aged 75+ +12, pregnant +12), started today +6.</li>
+        <li>The patient's own 0–10 rating adds at most 4 — typing "10" cannot jump the queue.</li>
+        <li><span class="tag t-green">Routine</span> under 30 · <span class="tag t-amber">Priority</span> 30+ · <span class="tag t-red">Urgent</span> 70+ or any urgent red flag.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>The calling order</h4>
+      <ul>
+        <li>Urgent patients go first. Everyone else keeps arrival order with a <strong>head start</strong> of 0.6 minutes per point, never more than 45 — so nobody waits for ever.</li>
+        <li><strong>AI is a checker, not a decider</strong>: it may raise a "please confirm" alert, never lowers urgency, and alone counts as Priority at most.</li>
+        <li>Weights and the 15 red-flag rules are readable files marked "draft — needs clinician review".</li>
+      </ul>
+    </div>
+  </div>
+  <h3>The Patients page: every visit, and help at the desk</h3>
+  <div class="grid3">
+    <div class="card"><h4>Register</h4><p>Every visit for today, 7 or 30 days, with status tiles, filters, search and "Open case sheet" — found in milliseconds even with years of visits.</p></div>
+    <div class="card"><h4>Assisted registration</h4><p>A nurse checks in a patient who cannot use the kiosk; consent is still shown first and recorded as given at the desk, then the same interview, rules and queue follow.</p></div>
+    <div class="card"><h4><span class="new">New</span> Returning patients at the desk</h4><p>Search by OPD number or phone (results show number, age, sex and visit count — no names or clinical details), confirm in person, then link. A <strong>lost card</strong> is re-issued with a new PIN; the number and records stay and the old PIN stops working.</p></div>
+  </div>
+  <div class="gain">Anyone can ask "why was that person called before me?" and get a line-by-line answer; nobody is left out because they cannot use the kiosk or forgot their card.</div>
+</section>
+
+<!-- ============ DOCTORS 1 ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">3 · Doctors</div><h2>The case sheet, with its sources</h2></div>
+  <p class="lead">Left: today's patients. Right: one patient in tabs — Overview · Patient history · Previous visits · Old papers · Ayurveda · Interview transcript · Clinical notes — so urgent warnings and the AI draft to check come first and the details are one click away.</p>
+  <div class="side">
+    <figure class="shot"><img src="img/consult-ai.jpg"><figcaption>Each sentence of the AI summary carries chips for the answers it rests on; here the doctor has accepted it.</figcaption></figure>
+    <div>
+      <h4>Header</h4>
+      <p>Token, age and sex, department, language, case-sheet version, status, priority with <em>Why?</em>, and one main action that follows the visit (Call → Start → Finish), plus PDF. <span class="new">New</span> "Answered by a parent or guardian" when someone else gave the history. "Confirmed by patient" never counts as staff checking the AI.</p>
+      <h4><span class="new">New</span> The AI draft: a sentence, its sources, a decision</h4>
+      <ul>
+        <li>The model writes the brief as sentences that each cite the questions they rest on; the server drops any sentence citing nothing the patient was asked, and the output guard checks every one.</li>
+        <li>A chip opens that answer in the transcript, highlighted; "Compare with original answers" does the same for the whole brief.</li>
+        <li>The doctor records <strong>Accept</strong>, <strong>Edit</strong> (their words; the AI wording is kept for the record) or <strong>Reject</strong> — versioned and audited. The PDF names the reviewer and never prints a rejected draft. If the patient stops AI help, the draft disappears.</li>
+      </ul>
+      <h4>Patient history and the transcript</h4>
+      <p>Every field shows the English text, the patient's own words and how they gave it (tap, voice with confidence, typed). Edits create versions marked <span class="tag t-green">Staff-verified</span>; two people editing at once cannot overwrite each other. The transcript of every question and answer cannot be changed.</p>
+    </div>
+  </div>
+  <div class="side" style="margin-top:6px">
+    <figure class="shot"><img src="img/consult-previous.jpg"><figcaption><span class="new">New</span> Previous visits of a patient linked by her OPD card: a follow-up of 26 September, with what she reported earlier.</figcaption></figure>
+    <div>
+      <h4><span class="new">New</span> Previous visits</h4>
+      <p>Up to 20 earlier visits at the same hospital: date, department, complaint, red flags and the reviewed AI brief, plus allergies, medicines and conditions with the date each was last reported — labelled "patient-reported, confirm today". Doctors and nurses see it only while the patient is under their department's care today.</p>
+      <h4><span class="new">New</span> Visit timeline</h4>
+      <p>Every change to the visit, who made it and when: token issued, called, marked absent, recalled, consultation started. The application can add lines but never change or delete them.</p>
+      <div class="gain">The doctor starts with a checked summary instead of a blank page, sees exactly which answer each AI sentence came from, and knows the patient's past without asking again.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCTORS 2 ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">3 · Doctors (continued)</div><h2>Old papers, results over time and the doctor's own notes</h2></div>
+  <div class="side">
+    <figure class="shot"><img src="img/consult-papers.jpg"><figcaption><span class="new">New</span> A test report beside what AI read from it, accepted by the doctor; each result compared only with the range printed on that paper.</figcaption></figure>
+    <div>
+      <h4><span class="new">New</span> Old papers</h4>
+      <ul>
+        <li>Photos from the kiosk, and up to 10 a visit added by staff, newest first by the date printed on them; earlier visits' papers while the patient is under care.</li>
+        <li>With AI consent, each paper gets a reading: source, diagnoses and medicines as written, results with value, unit and the printed range.</li>
+        <li>"Below / Within / Above the printed range" is plain arithmetic against <strong>that paper's own range</strong>, plus the lab's own high/low mark — never a general range, never the model's opinion.</li>
+        <li>The doctor marks <strong>Matches the photo</strong> or <strong>Does not match</strong>. Without AI consent the photo is kept unread. Every view of a photo is audited.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="side" style="margin-top:6px">
+    <figure class="shot"><img src="img/results-over-time.jpg"><figcaption><span class="new">New</span> Haemoglobin across three visits' reports, oldest first; a paper still awaiting a decision is counted, not shown.</figcaption></figure>
+    <div>
+      <h4><span class="new">New</span> Results over time</h4>
+      <p>Only readings a doctor accepted, from this and earlier visits, one table per test, each result next to the range printed on its own paper. A trend that would take minutes to find in a pile of papers is one glance.</p>
+      <h4><span class="new">New</span> FHIR export</h4>
+      <p>A visit can be exported as a FHIR R4 bundle (patient, encounter, complaint and conditions as unconfirmed, allergies, medicines as stated, accepted results, the interview, consents and who answered) through the API, for connecting to a hospital system. It is marked "not ABDM-certified".</p>
+    </div>
+  </div>
+  <div class="side" style="margin-top:6px">
+    <figure class="shot"><img src="img/doctor-notes.jpg"><figcaption><span class="new">New</span> Clinical notes: the doctor's own findings, assessment, plan and follow-up date; each save is a version.</figcaption></figure>
+    <div>
+      <h4><span class="new">New</span> The doctor's own notes</h4>
+      <ul>
+        <li>Examination findings, assessment, plan and a follow-up date, written by the doctor and <strong>never by AI</strong>.</li>
+        <li>Each save is a new version; earlier ones stay readable; a save that does not start from the latest version is refused, so two doctors cannot overwrite each other.</li>
+        <li>The latest version is printed on the case-sheet PDF.</li>
+      </ul>
+      <h4>PDF and speed</h4>
+      <p>PDF / Print always gives the full history-only case sheet in three scripts, with the reviewed AI summary, open questions and Ayurveda findings. A whole visit — call, start, accept the draft, write notes, finish, print — takes <strong>6 clicks and one key</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN 1 ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">4 · Administrators</div><h2>Reports and Settings</h2></div>
+  <div class="side">
+    <figure class="shot"><img src="img/reports.jpg"><figcaption>Reports for 30 days of the demo hospital: eight cards, the daily trend, languages and department load.</figcaption></figure>
+    <div>
+      <h4>Reports</h4>
+      <p>For today, 7, 30 or 90 days and any department: patient visits, average wait, average consultation, urgent cases, <strong>confirmed without edits</strong> (how accurate the kiosk history is), doctor edit rate, average interview, and an estimated time saved (clearly labelled, with the minutes per visit set by the administrator). Daily trend, languages, department load and a CSV export protected against spreadsheet formulas. Every view is audited.</p>
+      <h4>Users</h4>
+      <ul>
+        <li>Create doctors, nurses and administrators; deactivate or delete (history stays).</li>
+        <li><span class="new">New</span> <strong>Edit</strong> a person or their department, <strong>reset a password</strong> (they choose a new one at first sign-in), <strong>unlock</strong> an account, <strong>sign a person out everywhere</strong>.</li>
+        <li><span class="new">New</span> <strong>Two-step sign-in</strong> with an authenticator app: required for administrators, available to doctors and nurses, with ten single-use recovery codes.</li>
+        <li><span class="new">New</span> <strong>My account</strong>: change your password, see and end your own sign-ins.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:6px">
+    <div class="card">
+      <h4>Kiosks and phone check-in QRs</h4>
+      <p>Register a kiosk → a one-time activation code (24 hours) with Copy setup link; the kiosk then signs itself in and reports Online / Offline / Not seen yet / Turned off. A replaced device gets a new code for the same record. <span class="new">New</span> Phone check-in QRs to print and replace; <span class="new">New</span> kiosk secrets renew themselves every 30 days.</p>
+    </div>
+    <div class="card">
+      <h4>Departments and hospital-wide switches</h4>
+      <p>Code, token prefix (MED → MED-016) and names in three languages; deactivate or delete safely. <span class="new">New</span> The <strong>call grace period</strong>, the <strong>Ayurveda</strong> and <strong>review-of-systems</strong> interview modules, <strong>online AI help</strong>, <strong>SMS messages</strong> and <strong>phone check-in</strong> — each switched for the whole hospital and audited; risky features ship switched off.</p>
+    </div>
+  </div>
+  <div class="shots s3">
+    <figure class="shot"><img src="img/card-ai.jpg"><figcaption><span class="new">New</span> The hospital's AI switch; it says when the server has no AI.</figcaption></figure>
+    <figure class="shot"><img src="img/card-features.jpg"><figcaption><span class="new">New</span> SMS (off until a provider exists) and phone check-in.</figcaption></figure>
+    <figure class="shot"><img src="img/card-privacy.jpg"><figcaption><span class="new">New</span> Grievance officer, the notice and its QR poster.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ ADMIN 2 ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">4 · Administrators (continued)</div><h2>The audit log and the System page</h2></div>
+  <div class="side">
+    <figure class="shot"><img src="img/audit-log.jpg"><figcaption><span class="new">New</span> Audit log: a visit's trail, from the patient's consent to the doctor's notes.</figcaption></figure>
+    <div>
+      <h4><span class="new">New</span> The Audit log page</h4>
+      <p>Every sign-in (success, failure, lockout, two-step), every view of a case sheet, history, photo or report, and every change to a visit, the queue, consent, settings, accounts and kiosks — with who, when and which record, never answers, names or phone numbers. The application cannot change or delete entries.</p>
+      <ul>
+        <li>Search by <strong>record</strong>, <strong>person</strong>, <strong>action</strong> and <strong>dates</strong>; export CSV for an investigation file.</li>
+        <li>Reading and exporting the log are themselves recorded.</li>
+        <li>Answers a patient's "who saw my record?" in one search (see <code>docs/runbooks/audit-investigation.md</code>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="side" style="margin-top:6px">
+    <figure class="shot"><img src="img/system.jpg"><figcaption><span class="new">New</span> System: one look at the installation's health.</figcaption></figure>
+    <div>
+      <h4><span class="new">New</span> The System page</h4>
+      <p>The version; whether the database, the queue store and the background worker answer; the last backup; free disk; days left on the HTTPS certificate; how AI, voice and SMS are set up; and each kiosk's last check-in. The same problems are also e-mailed to hospital IT as alerts.</p>
+      <h4><span class="new">New</span> Ready to print (<code>docs/print</code>, <code>docs/paper</code>)</h4>
+      <ul>
+        <li>One-page cards for nurses, doctors and administrators in three languages, using the screens' own words.</li>
+        <li>Patient signs "How to check in" and "If you feel very unwell, tell the staff now"; the privacy notice poster.</li>
+        <li>The paper fallback pack: intake forms with the kiosk's own questions, a token roll and a kiosk sign.</li>
+      </ul>
+      <div class="gain">Administrators run the hospital from screens, not commands: accounts, switches, investigations and health checks are all one page away.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IT ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">5 · Hospital IT <span class="new" style="vertical-align:2px">New</span></div><h2>Running it in a hospital</h2></div>
+  <p class="lead">Phase 7 turned a demo into something a hospital's IT can run: one server per hospital, inside its network, over HTTPS, with backups, alerts and safe upgrades. Step by step: <code>docs/DEPLOYMENT.md</code>; every failure has a runbook in <code>docs/runbooks/</code>.</p>
+  <div class="grid2">
+    <div class="card teal">
+      <h4>Install in one command</h4>
+      <ul>
+        <li><code>sudo ./scripts/setup-hospital.sh</code> on a Linux server (Windows Server: a Hyper-V Linux VM): secrets as files, HTTPS only, hardened non-root containers, starts at boot; it ends with a check of the installation.</li>
+        <li>Each hospital has its own database, keys and administrator; several hospitals on one server stay separated by the database itself.</li>
+        <li><code>start-demo.ps1</code> is for demonstrations only, never for a hospital.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Backups that restore to the minute</h4>
+      <ul>
+        <li>pgBackRest archives every change within 5 minutes and takes an encrypted backup every night, optionally copied off-site.</li>
+        <li>A restore drill proves the backups on every change in CI; keys are escrowed in two places and can be rotated.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Alerts that reach a person</h4>
+      <ul>
+        <li>Prometheus and Alertmanager with 19 tested rules: server, database, queue store or worker down, errors, slow responses, disk, missing backup, certificate expiry, a silent kiosk, an urgent patient alert waiting over 5 minutes.</li>
+        <li>Sent by e-mail (and Telegram if wanted); the System page shows the same state.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Safe upgrades and known failures</h4>
+      <ul>
+        <li>Signed, scanned images with a list of their components, and an offline bundle for slow internet.</li>
+        <li>Upgrades run outside OPD hours with an automatic backup; the upgrade from the previous release is tested in CI.</li>
+        <li>Failure drills every night: Redis, PostgreSQL and the worker stopped, the disk filled — each shows its known state, raises its alert and recovers.</li>
+        <li>Logs kept 180 days (CERT-In), with a test that no patient data reaches them.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>How big a hospital?</h3>
+  <p>Tested on a GitHub runner (4 vCPU, 16 GB) at a district hospital's peak: 300 check-ins an hour, 20 staff boards, 200 status pages and 8 doctors for 15 minutes — 18,102 requests, 0.02% failed, no token issued twice, every step's 95th percentile under a second. A scratch database with <strong>a million visits</strong> showed the screens staff keep open stay fast (the busiest queries under 11 ms after five indexes were added). Capacity per hospital size is confirmed on staging hardware before a pilot.</p>
+  <div class="gain">A hospital gets a system its IT can install, back up, monitor and upgrade without the development team in the room — and that keeps working, or fails safely, when parts of it stop.</div>
+</section>
+
+<!-- ============ AI ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">6 · AI</div><h2>AI as an assistant, and life without it</h2></div>
+  <p class="lead">AI needs three yeses: the server has a key, the hospital has switched it on <span class="new">New</span>, and the patient agreed <span class="new">New</span>. Without any of them, every core feature still works on the hospital's server.</p>
+  <table>
+    <tr><th style="width:22%">Feature</th><th>With AI (Gemini; Sarvam for Indian voices)</th><th style="width:33%">Without AI, or when the patient says no</th></tr>
+    <tr><td><strong>English case sheet</strong></td><td>Free text translated; a short doctor's brief whose every sentence cites its answers, for the doctor to accept, edit or reject <span class="new">New</span></td><td>Tapped answers translated from the bilingual question bank; free text stays in the patient's words</td></tr>
+    <tr><td><strong>Questions</strong></td><td>Up to three follow-ups written for this complaint, in three languages, labelled "AI follow-up"</td><td>The fixed, logical question flow</td></tr>
+    <tr><td><strong>Voice</strong></td><td>Server speech recognition (Sarvam, then Gemini) and natural voices</td><td>Recorded question audio and the device's own voice; tapping and typing</td></tr>
+    <tr><td><strong>Old papers</strong> <span class="new">New</span></td><td>Each photo read as a draft for the doctor to compare</td><td>The photo is kept unread for the doctor to read</td></tr>
+    <tr><td><strong>Safety</strong></td><td>Rules, plus an AI second opinion that can only raise urgency and must quote the patient</td><td>The rules engine (15 draft rules) and danger tiles</td></tr>
+    <tr><td><strong>Routing, queue, tokens, reports</strong></td><td colspan="2">Always rule-based and the same with or without AI</td></tr>
+  </table>
+  <div class="grid2">
+    <div class="card">
+      <h4>Guard-rails on every AI answer</h4>
+      <ul>
+        <li>An output guard rejects text that diagnoses, advises treatment, names doses or contains links (100 of 100 adversarial prompts blocked in testing).</li>
+        <li>AI red flags must quote what the patient said; AI never lowers urgency.</li>
+        <li>Drafts are labelled until a doctor reviews them; a rejected draft is never printed.</li>
+        <li>If an AI service is slow or down, the kiosk quietly continues with the question bank.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Why this design</h4>
+      <p>A hospital can start with no AI cost and no data leaving the building, and switch AI on only when its contract and its patients allow. Safety never depends on AI being right: rules decide, AI only adds caution, people confirm. <span class="new">New</span> A patient who said yes can withdraw from their own phone; from then on nothing more about the visit goes to AI services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">7 · Trust</div><h2>Safety, privacy and security</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>Clinical safety</h4>
+      <ul>
+        <li>History only — no diagnosis, disease names, medicines or advice anywhere, in any output.</li>
+        <li>Danger signs first; uncertainty escalates, never lowers urgency; lowering needs a recorded staff decision.</li>
+        <li>The patient confirms the read-back; doctors correct anything; every change is versioned.</li>
+        <li>Red-flag rules, triage weights and wording are drafts with a hazard log; <span class="new">New</span> production refuses to start with unsigned clinical content when the hospital requires sign-off.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Privacy (DPDP Act 2023)</h4>
+      <ul>
+        <li><span class="new">New</span> Consent by purpose: care (required), online AI help and SMS (optional, each with its own notice, withdrawable).</li>
+        <li><span class="new">New</span> A full privacy notice in three languages and a grievance officer.</li>
+        <li>Names, phones, answers, case sheets, notes and photos encrypted in the database; only age and sex required.</li>
+        <li>Phone status pages show no personal details; a retention tool removes or pseudonymises old records (its schedule waits for the hospital's approved periods).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Security</h4>
+      <ul>
+        <li>Each hospital's rows walled off by the database itself (row-level security), not only by code; least privilege for every service.</li>
+        <li><span class="new">New</span> Two-step sign-in, password reset with forced change, sign-out everywhere; Argon2 password hashes; lockout and rate limits.</li>
+        <li>Kiosks paired with one-time codes; <span class="new">New</span> their secrets and the server's keys can be rotated.</li>
+        <li><span class="new">New</span> HTTPS only, strict browser security headers, an append-only audit log with its own screen.</li>
+        <li><span class="new">New</span> On every change: image and code scanners (Trivy, Semgrep, Bandit, Gitleaks, dependency audits); nightly attack scans (OWASP ZAP) and API fuzzing; a threat model and an OWASP ASVS Level 2 self-assessment.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Reliability</h4>
+      <ul>
+        <li>Every request carries a unique key: a double tap or a retry never creates two visits or two calls.</li>
+        <li>Two people editing one case sheet or one set of notes cannot overwrite each other.</li>
+        <li>If the queue store is lost, the queue is rebuilt from the database; the worker survives a Redis outage.</li>
+        <li>A kiosk that loses the network keeps an encrypted short form; a stopped server falls back to paper.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">The penetration test, clinical and legal sign-off still have to happen before real patients (see "What it cannot do, and what is left"). The engineering for them is ready; the decisions belong to people.</div>
+</section>
+
+<!-- ============ TECH ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">8 · Technology</div><h2>How it is built</h2></div>
+  <div class="arch">
+    <div class="col">
+      <div class="box"><b>Kiosk</b>tablet or PC browser</div>
+      <div class="box"><b>Patient's phone</b>check-in QR · status page</div>
+      <div class="box"><b>Staff browsers</b>laptop, tablet, phone</div>
+    </div>
+    <div class="col">
+      <div class="box" style="background:var(--teal-tint)"><b>nginx</b>HTTPS, security headers, rate limits; serves the web app</div>
+      <div class="box" style="background:var(--teal-tint)"><b>React web app (PWA)</b>one app for kiosk, phone, status page and staff</div>
+      <div class="box" style="background:var(--navy);color:#e8eef6;border-color:var(--navy)"><b style="color:#fff">FastAPI server</b>interview engine · red-flag rules · triage · routing · queue · case sheets · papers · reports · live updates</div>
+      <div class="box"><b>Background worker</b>queue updates every 2 s, report rollup every 5 min, close-out after midnight, health gauges</div>
+    </div>
+    <div class="col">
+      <div class="box"><b>PostgreSQL 16</b>records, encryption, row-level security, pgBackRest</div>
+      <div class="box"><b>Redis ×2</b>live queue and sessions · a separate cache</div>
+      <div class="box"><b>Prometheus + Alertmanager</b>metrics, 19 alert rules</div>
+      <div class="box"><b>Optional AI and voice</b>Gemini · Sarvam</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Layer</th><th>Technology</th></tr>
+    <tr><td>Web app</td><td>React 19 and TypeScript 5.9, Vite 7, React Router 7, TanStack Query, Zustand, Tailwind CSS 4, i18next (Hindi, Marathi, English), installable PWA with an encrypted offline form, virtualised lists for very long queues</td></tr>
+    <tr><td>API</td><td>Python 3.12, FastAPI, Pydantic, SQLAlchemy (async) with asyncpg, Gunicorn and Uvicorn workers, WebSockets and server-sent events for live updates, WeasyPrint for PDF case sheets, structlog, PyJWT, Argon2, pyotp (two-step sign-in), the Google Gen AI SDK</td></tr>
+    <tr><td>Data</td><td>PostgreSQL 16 with row-level security and Alembic migrations (34 so far); Redis 7 for queue state and a separate cache; ARQ for background jobs; AES-GCM field encryption with rotatable keys</td></tr>
+    <tr><td>Running it</td><td>Docker Compose with a production overlay (TLS in nginx, secrets as files, non-root containers), pgBackRest, Prometheus and Alertmanager; images pinned by digest, signed with cosign, with a component list</td></tr>
+    <tr><td>Quality gates</td><td>GitHub Actions on every change: backend, frontend, production smoke test with browser tests against the real API, image scans and security — all must pass before code reaches <code>main</code>; nightly load (k6), real installation, upgrade, failure drills, OWASP ZAP and Schemathesis</td></tr>
+    <tr><td>Tests</td><td>pytest with Hypothesis, Vitest with a coverage gate, Playwright with axe accessibility scans at seven screen widths and three languages</td></tr>
+  </table>
+  <div class="gain">An ordinary, well-supported open-source stack that a hospital's IT can run on one server, with every decision written down as an ADR in <code>docs/DECISIONS.md</code>.</div>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">9 · Evidence</div><h2>Quality, measured</h2></div>
+  <div class="grid3">
+    <div class="card"><div class="num">1,088</div><strong>API tests</strong><p class="small">unit and integration on real PostgreSQL and Redis, with migrations up, down and up</p></div>
+    <div class="card"><div class="num">155</div><strong>browser tests</strong><p class="small">ten full runs in a row with no retry; plus tests against the real API in production mode</p></div>
+    <div class="card"><div class="num">137</div><strong>web unit tests</strong><p class="small">with a coverage gate that can only go up</p></div>
+  </div>
+  <h3>Synthetic evaluations</h3>
+  <table>
+    <tr><th>Check</th><th style="width:20%">Result</th></tr>
+    <tr><td>Red flags that must be caught (held-out set)</td><td>60 / 60</td></tr>
+    <tr><td>Negations not falsely flagged ("no chest pain")</td><td>50 / 50</td></tr>
+    <tr><td>Department routing (held-out set)</td><td>96 / 96</td></tr>
+    <tr><td>History extraction with zero invented fields</td><td>100 / 100</td></tr>
+    <tr><td>Adversarial prompts blocked by the AI output guard</td><td>100 / 100</td></tr>
+    <tr><td>Urgency never decreases when a warning sign is added</td><td>500 / 500</td></tr>
+    <tr><td>Golden interviews completed correctly (three languages)</td><td>30 / 30</td></tr>
+  </table>
+  <h3>Speed, scale and access</h3>
+  <ul>
+    <li>Load at a district hospital's peak: 18,102 requests in 15 minutes, 0.02% failed; 95th percentile: check-in step 29 ms, staff board 16 ms, call next 165 ms, status page 959 ms.</li>
+    <li>On a million visits: the register, the audit search and the close-out now take 9–12 ms (they were 100–400 ms) after migration 0034; query-count tests stop any screen from running one query per row.</li>
+    <li>Danger-tile alerts reach staff boards in under a second; a 5,000-patient board applies an urgent change in under 100 ms.</li>
+    <li>Accessibility: no serious or critical issues in automated scans; Lighthouse accessibility 100 on kiosk and status pages; no sideways scrolling from 320 to 1600 px.</li>
+  </ul>
+  <h3>Every night, automatically</h3>
+  <p>A 15-minute load test, a real installation from the setup script, an upgrade from the previous release with a patient and a paired kiosk, failure drills, attack scans and API fuzzing.</p>
+  <div class="note">These are synthetic tests: they prove the software behaves as designed, not clinical accuracy. Clinician and native-speaker review is still required.</div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">10 · Honest status</div><h2>What it cannot do, and what is left</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>Boundaries on purpose</h4>
+      <ul>
+        <li>No diagnosis, disease names, medicines, doses or drug-interaction checks (ADR 015).</li>
+        <li>It knows only what the patient said: the history is their own account, translated, not verified.</li>
+        <li>Patients see their place in the queue, not their records (a printed PIN is not strong enough sign-in; ADR 014).</li>
+        <li>One server per hospital, inside its network; not built to face the internet, no Kubernetes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Not done yet, and what would change it</h4>
+      <ul>
+        <li><strong>SMS / WhatsApp</strong> are built but need a provider contract and DLT templates.</li>
+        <li><strong>More languages</strong> need the question bank, screens, notices and voices translated and reviewed.</li>
+        <li><strong>ABDM / ABHA</strong> and the hospital's own system: a FHIR export exists; ABDM certification is months of outside process.</li>
+        <li><strong>Voice in a crowded OPD</strong> may need a handset; screen readers are checked by scans, not yet with TalkBack and NVDA users.</li>
+        <li>The <strong>reports summary</strong> recounts all history every 5 minutes; it needs a per-day count before a busy hospital passes about 250,000 visits.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Before real patients — owned by people, not code</h3>
+  <table>
+    <tr><th style="width:33%">Item</th><th>Who</th></tr>
+    <tr><td>Penetration test closed</td><td>An outside security auditor</td></tr>
+    <tr><td>Clinical sign-off of questions, rules, weights and wording; native-speaker review of Hindi and Marathi (including everything added in Phase 7 and the privacy notice)</td><td>Clinicians and language reviewers</td></tr>
+    <tr><td>Patient notice, consent texts, processor and AI/SMS contracts, retention schedule, breach procedure signed</td><td>The hospital's counsel and DPO</td></tr>
+    <tr><td>Usability test with real staff and patients, severe issues fixed; kiosk placement</td><td>The team with the pilot hospital</td></tr>
+    <tr><td>Real phones and tablets over HTTPS on the hospital's network</td><td>The team with hospital IT</td></tr>
+    <tr><td>Staff training; the operator guide used by someone outside the team; signs printed</td><td>The hospital and the team</td></tr>
+    <tr><td>Staging and standby servers</td><td>The hospital (hardware)</td></tr>
+  </table>
+  <p>Then a pilot in one OPD department and version 1.0. OPD Saathi 0.x is for pilots with synthetic data and staging. Full list: <code>docs/LIMITATIONS.md</code>, the go-live checklist in <code>docs/GO_LIVE_CHECKLIST.md</code>.</p>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="page">
+  <div class="section-head"><div class="kicker">11 · Reference</div><h2>Words used in the app, and where to read more</h2></div>
+  <table>
+    <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+    <tr><td><strong>Token</strong></td><td>The patient's number for the day: department prefix and counter (MED-016 = 16th General Medicine patient today).</td></tr>
+    <tr><td><strong>OPD card</strong> <span class="new">New</span></td><td>OPD number (for example 26-000123) and a six-digit PIN on the token slip; links the next visit to this one. The PIN is never stored.</td></tr>
+    <tr><td><strong>Danger tile / red flag</strong></td><td>A danger tile is one of six safety buttons on the kiosk; a red flag is a warning raised by a safety rule (or an AI second opinion) from what the patient said. Neither is a diagnosis.</td></tr>
+    <tr><td><strong>Triage score, head start</strong></td><td>A 0–100, staff-only score; each point places the patient 0.6 minutes earlier than their arrival, at most 45 minutes. Urgent patients go first.</td></tr>
+    <tr><td><strong>Grace period, recall</strong> <span class="new">New</span></td><td>The minutes after a call before staff may mark a patient absent; a recall puts them back on their original arrival time.</td></tr>
+    <tr><td><strong>AI draft, sources</strong> <span class="new">New</span></td><td>The AI's summary for the doctor, each sentence linked to the answers it rests on; the doctor accepts, edits or rejects it.</td></tr>
+    <tr><td><strong>Printed range</strong> <span class="new">New</span></td><td>The normal range printed beside a result on the patient's own paper — the only range results are compared with.</td></tr>
+    <tr><td><strong>Consent purpose</strong> <span class="new">New</span></td><td>Care (required), online AI help and SMS (optional), each with its own notice and record, each withdrawable.</td></tr>
+    <tr><td><strong>Case sheet, transcript</strong></td><td>The organised English history for the doctor, and the unchangeable record of every question and answer.</td></tr>
+    <tr><td><strong>Activation code, check-in QR</strong></td><td>A one-time, 24-hour code that pairs a kiosk device; a printed QR that opens phone check-in and can be replaced at any time.</td></tr>
+    <tr><td><strong>Row-level security</strong></td><td>A database feature that makes each hospital's rows invisible to every other hospital.</td></tr>
+    <tr><td><strong>Two-step sign-in</strong> <span class="new">New</span></td><td>A password plus a code from an authenticator app (or a single-use recovery code).</td></tr>
+    <tr><td><strong>FHIR</strong> <span class="new">New</span></td><td>The international standard format for exchanging health records; OPD Saathi exports a visit as a FHIR R4 bundle.</td></tr>
+  </table>
+  <h3>Where to read more</h3>
+  <table>
+    <tr><th style="width:38%">Document</th><th>For</th></tr>
+    <tr><td><code>docs/OPD_Saathi_Documentation.pdf</code></td><td>The full product and technical reference: every screen, algorithm, table and route</td></tr>
+    <tr><td><code>docs/DEPLOYMENT.md</code>, <code>docs/runbooks/</code></td><td>Installing and running OPD Saathi in a hospital; what to do when something fails</td></tr>
+    <tr><td><code>docs/DEMO.md</code></td><td>Starting the demo hospital and the demo script</td></tr>
+    <tr><td><code>docs/LIMITATIONS.md</code>, <code>docs/CLINICAL_SAFETY.md</code>, <code>docs/PRIVACY.md</code></td><td>What it does not do, the hazard log and the data map</td></tr>
+    <tr><td><code>docs/SCALING.md</code>, <code>docs/DECISIONS.md</code>, <code>CHANGELOG.md</code></td><td>Measurements, architecture decisions, and what changed in each release</td></tr>
+    <tr><td><code>docs/PHASE_7_PRODUCTION_PLAN.md</code></td><td>The production plan and where every task stands</td></tr>
+  </table>
+  <p class="small" style="margin-top:10px">OPD Saathi collects history for clinical staff. It does not diagnose or recommend treatment. All patients, staff and hospitals shown in this guide are fictional.</p>
+</section>
+
+</body>
+</html>
